@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | Marca Plastik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:white;">MARCA<span>PLASTİK</span></a></div>
+</nav>
+
+<div style="max-width:450px; margin:80px auto; padding:40px; background:white; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+
+    <!-- SEKMELER -->
+    <div style="display:flex; margin-bottom:30px; border-bottom:2px solid #e2e8f0;">
+        <button id="tabGiris" onclick="sekmeAc('giris')"
+            style="flex:1; padding:12px; border:none; background:none; font-size:1em; font-weight:600; color:#2563eb; border-bottom:3px solid #2563eb; cursor:pointer;">
+            Giriş Yap
+        </button>
+        <button id="tabKayit" onclick="sekmeAc('kayit')"
+            style="flex:1; padding:12px; border:none; background:none; font-size:1em; font-weight:600; color:#718096; cursor:pointer;">
+            Kayıt Ol
+        </button>
+    </div>
+
+    <!-- GİRİŞ FORMU -->
+    <div id="formGiris">
+        <h2 style="margin-bottom:20px; color:#1a202c;">Hoş Geldiniz</h2>
+        <input type="email" id="loginEmail" placeholder="E-posta adresiniz"
+            style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <input type="password" id="loginPassword" placeholder="Şifreniz"
+            style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <button id="btnLogin"
+            style="width:100%; padding:14px; background:#2563eb; color:white; border:none; border-radius:8px; font-size:1em; font-weight:600; cursor:pointer;">
+            Giriş Yap
+        </button>
+        <div id="loginMesaj" style="margin-top:15px; text-align:center; color:red;"></div>
+    </div>
+
+    <!-- KAYIT FORMU -->
+    <div id="formKayit" style="display:none;">
+        <h2 style="margin-bottom:20px; color:#1a202c;">Yeni Hesap</h2>
+        <input type="text" id="regAd" placeholder="Ad Soyad"
+            style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <input type="email" id="regEmail" placeholder="E-posta adresiniz"
+            style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <input type="password" id="regPassword" placeholder="Şifre (min. 6 karakter)"
+            style="width:100%; padding:12px; margin-bottom:12px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <input type="tel" id="regTelefon" placeholder="Telefon (opsiyonel)"
+            style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #e2e8f0; border-radius:8px; font-size:1em; box-sizing:border-box;">
+        <button id="btnKayit"
+            style="width:100%; padding:14px; background:#16a34a; color:white; border:none; border-radius:8px; font-size:1em; font-weight:600; cursor:pointer;">
+            Kayıt Ol
+        </button>
+        <div id="kayitMesaj" style="margin-top:15px; text-align:center;"></div>
+    </div>
+
+</div>
+
+<script>
+const API_BASE_URL = "https://localhost:7101/api";
+
+function sekmeAc(sekme) {
+    if (sekme === 'giris') {
+        document.getElementById('formGiris').style.display = 'block';
+        document.getElementById('formKayit').style.display = 'none';
+        document.getElementById('tabGiris').style.color = '#2563eb';
+        document.getElementById('tabGiris').style.borderBottom = '3px solid #2563eb';
+        document.getElementById('tabKayit').style.color = '#718096';
+        document.getElementById('tabKayit').style.borderBottom = 'none';
+    } else {
+        document.getElementById('formGiris').style.display = 'none';
+        document.getElementById('formKayit').style.display = 'block';
+        document.getElementById('tabKayit').style.color = '#16a34a';
+        document.getElementById('tabKayit').style.borderBottom = '3px solid #16a34a';
+        document.getElementById('tabGiris').style.color = '#718096';
+        document.getElementById('tabGiris').style.borderBottom = 'none';
+    }
+}
+
+// GİRİŞ YAP
+document.getElementById('btnLogin').addEventListener('click', async function() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const mesaj = document.getElementById('loginMesaj');
+
+    if (!email || !password) {
+        mesaj.textContent = 'Lütfen tüm alanları doldurun.';
+        return;
+    }
+
+    this.textContent = 'Giriş yapılıyor...';
+    this.disabled = true;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/Auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // Token ve kullanıcı bilgisini kaydet
+            localStorage.setItem('marcaToken', data.token);
+            localStorage.setItem('marcaKullanici', data.user.fullName);
+            localStorage.setItem('marcaKullaniciId', data.user.userID);
+            localStorage.setItem('marcaRole', data.user.role);
+
+            mesaj.style.color = 'green';
+            mesaj.textContent = 'Giriş başarılı! Yönlendiriliyorsunuz...';
+            setTimeout(() => window.location.href = 'index.html', 1000);
+        } else {
+            mesaj.style.color = 'red';
+            mesaj.textContent = data.resultMessageContent || 'Giriş başarısız.';
+        }
+    } catch (err) {
+        mesaj.style.color = 'red';
+        mesaj.textContent = 'Sunucuya bağlanılamadı.';
+    }
+
+    this.textContent = 'Giriş Yap';
+    this.disabled = false;
+});
+
+// KAYIT OL
+document.getElementById('btnKayit').addEventListener('click', async function() {
+    const fullName = document.getElementById('regAd').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const phone = document.getElementById('regTelefon').value.trim();
+    const mesaj = document.getElementById('kayitMesaj');
+
+    if (!fullName || !email || !password) {
+        mesaj.style.color = 'red';
+        mesaj.textContent = 'Lütfen zorunlu alanları doldurun.';
+        return;
+    }
+
+    if (password.length < 6) {
+        mesaj.style.color = 'red';
+        mesaj.textContent = 'Şifre en az 6 karakter olmalıdır.';
+        return;
+    }
+
+    this.textContent = 'Kayıt yapılıyor...';
+    this.disabled = true;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/Auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fullName, email, password, phone })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            mesaj.style.color = 'green';
+            mesaj.textContent = 'Kayıt başarılı! Giriş yapabilirsiniz.';
+            setTimeout(() => sekmeAc('giris'), 1500);
+        } else {
+            mesaj.style.color = 'red';
+            mesaj.textContent = data.resultMessageContent || 'Kayıt başarısız.';
+        }
+    } catch (err) {
+        mesaj.style.color = 'red';
+        mesaj.textContent = 'Sunucuya bağlanılamadı.';
+    }
+
+    this.textContent = 'Kayıt Ol';
+    this.disabled = false;
+});
+</script>
+
+</body>
+</html>

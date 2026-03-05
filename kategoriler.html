@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategoriler | Marca Plastik</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MARCA<span>PLASTİK</span></div>
+        <div class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="kurumsal.html">Kurumsal</a>
+            <a href="kategoriler.html">Kategoriler</a>
+            <a href="iletisim.html">İletişim</a>
+        </div>
+        <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
+            <a href="#" class="fav-link" id="navFavLink">❤️ <span class="fav-count" id="favCount">0</span></a>
+            <a href="giris.html" id="userBtn"
+                style="color: white; text-decoration: none; font-size: 1.2em; transition: 0.3s;">👤 Giriş Yap</a>
+            <div class="cart-container">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Ürün Kategorilerimiz</h1>
+    </div>
+
+    <div class="page-header">
+        <h1>Ürün Kataloğu</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="filter-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Ürün ara... (Örn: Çöp Kovası)">
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="ev">Ev ve Mutfak</button>
+                <button class="filter-btn" data-filter="endustriyel">Endüstriyel</button>
+                <button class="filter-btn" data-filter="tek-kullanimlik">Tek Kullanımlık</button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="katalogGrid">
+
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div style="padding: 0 20px;">
+                <div class="shipping-text" id="shippingText">Kargo bedava için 500 TL daha alışveriş yapın!</div>
+                <div class="shipping-bar-container">
+                    <div class="shipping-bar-fill" id="shippingBar"></div>
+                </div>
+            </div>
+            <h2>Sepetim</h2>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #718096; margin-top: 50px;">Sepetiniz şu an boş.</p>
+        </div>
+        <div class="cart-footer">
+            <h3>Ara Toplam: <span id="cartTotal">0</span> TL</h3>
+            <button class="btn-submit">Siparişi Tamamla</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Marca Plastik Sanayi ve Ticaret. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

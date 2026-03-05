@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marca Plastik | Kurumsal E-Ticaret</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MARCA<span>PLASTİK</span></div>
+
+        <div class="header-search">
+            <input type="text" id="globalSearchInput" placeholder="Ürün, kategori veya marka ara...">
+            <button id="btnGlobalSearch">🔍</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="kategoriler.html">Katalog</a>
+            <a href="kurumsal.html">Kurumsal</a>
+            <a href="iletisim.html">İletişim</a>
+        </div>
+
+        <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
+            <a href="#" class="fav-link" id="navFavLink">❤️ <span class="fav-count" id="favCount">0</span></a>
+
+            <a href="giris.html" id="userBtn"
+                style="color: white; text-decoration: none; font-size: 1.2em; transition: 0.3s;">👤 Giriş Yap</a>
+
+            <div class="cart-container">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-wrapper">
+        <div class="main-slider-area">
+            <section class="slider-container" id="mainSliderWrapper">
+                <div class="slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="slide-content">
+                        <h2>Endüstriyel Plastik Çözümleri</h2>
+                        <a href="kategoriler.html" class="btn-primary">Kataloğu İncele</a>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1608687428311-6415f36e4f16?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="slide-content">
+                        <h2>Ağır Hizmet Taşıma Kasaları</h2>
+                        <a href="iletisim.html" class="btn-primary">Toptan Fiyat Alın</a>
+                    </div>
+                </div>
+                <button class="slider-btn prev" id="btnSlidePrev">&#10094;</button>
+                <button class="slider-btn next" id="btnSlideNext">&#10095;</button>
+            </section>
+        </div>
+        <div class="discount-area product-card">
+            <div class="discount-badge">%15 İndirim</div>
+            <button class="btn-fav">♥</button>
+            <img src="https://images.unsplash.com/photo-1590212151175-e58edd96185b?auto=format&fit=crop&q=80&w=400"
+                alt="İndirimli Ürün">
+            <h3 class="product-title">Endüstriyel Tekerlekli Kova</h3>
+            <div class="discount-price"><del>650 TL</del> <span class="price">550 TL</span></div>
+            <button class="btn-add btn-submit" style="margin-top: 15px;">Sepete Ekle</button>
+        </div>
+    </div>
+
+    <div class="trust-bar">
+        <div class="trust-item"><span>🚚</span> Ücretsiz Kargo (500 TL Üzeri)</div>
+        <div class="trust-item"><span>🔒</span> %100 Güvenli Ödeme</div>
+        <div class="trust-item"><span>🏭</span> Üreticiden Toptan Fiyatına</div>
+        <div class="trust-item"><span>⭐</span> Koşulsuz İade Garantisi</div>
+    </div>
+
+    <div class="category-boxes">
+        <a href="kategoriler.html" class="cat-box">
+            <div class="cat-icon">🏠</div>
+            <div class="cat-title">Ev ve Mutfak</div>
+        </a>
+        <a href="kategoriler.html" class="cat-box">
+            <div class="cat-icon">🏭</div>
+            <div class="cat-title">Endüstriyel</div>
+        </a>
+        <a href="kategoriler.html" class="cat-box">
+            <div class="cat-icon">🛁</div>
+            <div class="cat-title">Banyo</div>
+        </a>
+        <a href="kategoriler.html" class="cat-box">
+            <div class="cat-icon">📦</div>
+            <div class="cat-title">Tek Kullanımlık</div>
+        </a>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Öne Çıkan Ürünlerimiz</h2>
+        <div class="product-grid" id="homeProductGrid">
+
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+            <div style="padding: 0 20px;">
+                <div class="shipping-text" id="shippingText">Kargo bedava için 500 TL daha alışveriş yapın!</div>
+                <div class="shipping-bar-container">
+                    <div class="shipping-bar-fill" id="shippingBar"></div>
+                </div>
+            </div>
+            <h2>Sepetim</h2>
+            <span class="close-cart" id="closeCart">&times;</span>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: #718096; margin-top: 50px;">Sepetiniz şu an boş.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>Ara Toplam: <span id="cartTotal">0</span> TL</h3>
+            <button class="btn-submit">Siparişi Tamamla</button>
+        </div>
+
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>MARCA<span>PLASTİK</span></h3>
+                <p>Endüstriyel ve ev tipi plastik çözümlerinde güvenilir adresiniz.</p>
+
+                <div class="newsletter-box">
+                    <h4 style="color: white; margin-bottom: 10px; font-size: 1em;">İndirimlerden Haberdar Olun</h4>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="email" id="bultenEmail" placeholder="E-posta adresiniz..." class="bulten-input">
+                        <button id="btnBulten" class="bulten-btn">Kayıt Ol</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Hızlı Linkler</h3>
+                <a href="index.html">Ana Sayfa</a>
+                <a href="kategoriler.html">Ürün Kataloğu</a>
+                <a href="kurumsal.html">Kurumsal / Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Müşteri Hizmetleri</h3>
+                <a href="#">Sıkça Sorulan Sorular</a>
+                <a href="#">İptal, İade ve Değişim Koşulları</a>
+                <a href="#">Mesafeli Satış Sözleşmesi</a>
+                <a href="#">Gizlilik ve KVKK Politikası</a>
+                <a href="#">Teslimat Bilgileri</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Bize Ulaşın</h3>
+                <p>📍 Organize Sanayi Bölgesi, Plastikçiler Cd. No: 123 Merkez / Türkiye</p>
+                <p>📞 0 (850) 123 45 67</p>
+                <p>✉️ info@marcaplastik.com.tr</p>
+                <p>🕒 Pzt-Cuma: 09:00 - 18:00</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Marca Plastik Sanayi ve Ticaret. Tüm Hakları Saklıdır. | %100 Güvenli Alışveriş 🔒</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/905551234567?text=Merhaba,%20sitenizden%20ulaşıyorum." target="_blank" class="floating-wa"
+        style="z-index: 99999;">
+        <svg viewBox="0 0 32 32" width="35" height="35" fill="white">
+            <path
+                d="M16 2a13 13 0 00-11 20l-2 6 6-2a13 13 0 107-24zm0 24a11 11 0 01-5-1l-1-1-3 1 1-3-1-1a11 11 0 119 5zm6-7c0 1-1 2-2 2s-2-1-6-4-4-5-4-6 1-2 2-2h1c1 0 1 1 2 2l1 1c0 1-1 2-1 2s3 3 4 3l2-1c0-1 1-1 2-1s2 1 2 2v1z" />
+        </svg>
+    </a>
+    <link rel="stylesheet" href="style.css">
+    <div id="toastBox"></div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
